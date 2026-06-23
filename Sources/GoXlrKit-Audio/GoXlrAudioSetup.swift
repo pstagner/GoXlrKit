@@ -99,6 +99,22 @@ public class GoXlrAudioSetup {
             Logger().debug("Found device \(device.description), configuring aggregates...")
         }
     }
+
+    /// Removes virtual channel aggregates associated with a disconnected device serial.
+    public func removeAggregates(forSerial serial: String) {
+        let aggregates = GoXlrAudio.shared.managedAggregates.filter { $0.id.hasSuffix(serial) }
+
+        guard !aggregates.isEmpty else {
+            return
+        }
+
+        Logger().info("Removing \(aggregates.count) GoXLR aggregate device(s) for \(serial)")
+
+        for aggregate in aggregates {
+            aggregate.delete()
+            GoXlrAudio.shared.managedAggregates.remove(aggregate)
+        }
+    }
 }
 
 extension AudioDevice {

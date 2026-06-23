@@ -146,6 +146,10 @@ public class DaemonWSocket: WebSocketDelegate {
                                 handleRemovePatch(status: &GoXlr.shared.status!.data.status, path: path, value: patch["value"])
                             }
                         }
+
+                        if !(GoXlr.shared.status?.data.status.mixers.isEmpty ?? true) {
+                            GoXlr.shared.device = GoXlr.shared.status?.data.status.mixers.first?.key ?? ""
+                        }
                     }
                 }
             }

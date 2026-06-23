@@ -131,7 +131,14 @@ public class Daemon: ObservableObject {
      - Note: This function can't stop a daemon not previously launched by the module.
      */
     public func stop() {
-        daemonProcess.interrupt()
+        if daemonProcess.isRunning {
+            daemonProcess.interrupt()
+            usleep(500_000)
+            if daemonProcess.isRunning {
+                daemonProcess.terminate()
+                usleep(500_000)
+            }
+        }
         self.daemonStatus = .stopped
         daemonProcess = Process()
     }

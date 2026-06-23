@@ -76,6 +76,10 @@ public func handleRemovePatch(status: inout StatusClass, path: [String], value: 
         }
 
         
+    } else if path.first == "mixers", path.count == 2 {
+        let serial = path[1]
+        status.mixers.removeValue(forKey: serial)
+        GoXlr.shared.handleDeviceDisconnected(serial: serial)
     } else {
         if GoXlr.shared.logLevel == .info || GoXlr.shared.logLevel == .debug {
             Logger().info("Remove patch path \(path.debugDescription) isn't implemented. Please add its requirements within the module.")
